@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## AI research path
+- Retrieve live evidence with Perplexity Search and synthesize answers with Lovable AI; avoid Perplexity chat completions and Gemini to keep research grounded while preserving the approved response provider.
