@@ -121,6 +121,7 @@ const MODES: Record<string, string> = {
 const SEARCH_MODES = new Set(["research", "verify", "challenge", "decide"]);
 const SEARCH_INTENT =
   /\b(research|sources?|citations?|cite|market|competitors?|business ideas?|startups?|industry|latest|current|today|news|stud(?:y|ies)|data|evidence|verify|fact[- ]check|compare|validate)\b/i;
+const SIMPLE_GREETING = /^(?:hi|hello|hey|yo|good morning|good afternoon|good evening)(?:\s+there)?[.!?\s]*$/i;
 
 function parseSearchResults(value: unknown): SearchResult[] {
   const envelope = SearchEnvelopeSchema.safeParse(value);
@@ -187,7 +188,10 @@ export const Route = createFileRoute("/api/chat")({
         const mode = MODES[modeKey] ?? "";
         const context = parsedBody.data.context ?? "";
         const latestPrompt = [...messages].reverse().find((message) => message.role === "user")?.content ?? "";
-        const shouldSearch = SEARCH_MODES.has(modeKey) || SEARCH_INTENT.test(latestPrompt);
+        const isSimpleGreeting = SIMPLE_GREETING.test(latestPrompt.trim());
+        const shouldSearch =
+          !isSimpleGreeting &&
+          (SEARCH_MODES.has(modeKey) || SEARCH_INTENT.test(latestPrompt));
         const searchResults: SearchResult[] = [];
         let searchNotice = "";
 
